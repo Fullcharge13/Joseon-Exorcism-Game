@@ -1,8 +1,8 @@
-"""README 맨 위 그림(docs/img/banner.png) 만들기 (v22.2)
+"""README 맨 위 그림(docs/img/banner_ring.png) 만들기 (v22.2)
 
 퇴마사 일곱이 가운데 견습 둘(복돌·연이)을 둘러싸고, 바깥 큰 고리에 1~15막 막 보스가 둘러선 그림.
 그림(퇴마사·견습·보스)은 게임의 그리기 함수로 빌드된 index.html에서 뽑고, 제목 글씨는 docs/img/banner_title.png.
-  python3 tools/banner.py        # docs/img/banner.png 다시 만들기(같은 게임이면 같은 그림)
+  python3 tools/banner.py        # docs/img/banner_ring.png 다시 만들기(같은 게임이면 같은 그림)
 배경의 성곽·문루는 지어낸 모양이다(실제 건물 아님).
 """
 import sys,pathlib,math,random,base64,io
@@ -152,4 +152,4 @@ for _ in range(40):
     x,y=rnd.randrange(W),rnd.randrange(top+20,H)
     wd.rectangle([x,y,x+1,y+1],fill=(240,220,120,220))
 c.alpha_composite(wisp)
-out=ROOT/'docs'/'img'/'banner.png'; c.convert('RGB').save(out,optimize=True); print('banner',out,c.size)
+out=ROOT/'docs'/'img'/'banner_ring.png'; c.convert('RGB').save(out,optimize=True); print('banner',out,c.size)
