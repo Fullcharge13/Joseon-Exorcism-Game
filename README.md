@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/banner.png" width="760" alt="조선퇴마록"></p>
+<p align="center"><img src="docs/img/banner.png" width="760" alt="조선퇴마록 — 견습 복돌·연이를 가운데 두고 퇴마사 일곱이 둘러서고, 바깥 고리에 막 보스 열다섯"></p>
 
 # 조선퇴마록 (朝鮮退魔錄)
 

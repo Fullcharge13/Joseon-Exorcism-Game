@@ -10,6 +10,7 @@
 | `python3 tools/i18n_extract.py` | 한글이 든 문자열을 모두 훑어 센다(표·감싼 문구 포함, 대략의 양 보기) |
 | `python3 tools/i18n_keys.py` | 번역할 원문 전체(데이터 표·`_t` 열쇠·화면 틀 글)를 `docs/i18n/원문.json`으로(v18.1). `NODE_PATH`는 `i18n_wrap.js`와 같음 |
 | `python3 tools/i18n_todo.py [영역] [--n N]` | 간체 사전(`src/i18n/zh/*.json`)에 아직 없는 원문을 영역별로 보인다 |
+| `python3 tools/banner.py` | README 맨 위 그림 `docs/img/banner.png`(960×460)을 다시 만든다(v22.2). 퇴마사 일곱·견습 둘·막 보스 열다섯을 빌드된 `index.html`에서 뽑아 원형 대형으로, 제목 글씨는 `docs/img/banner_title.png`. 같은 게임이면 같은 그림 |
 | `tools/split_once.py` | v18.0에서 한 번 쓴 나누기 도구(기록용, 다시 쓰지 않음) |
 | `npx prettier@3.3.3 --write "src/js/*.js"` | 코드 모양 맞추기(v20.0, 설정 `.prettierrc.json`). 고친 뒤 `python3 build.py`. 문법 나무는 바뀌지 않는다 |
 
