@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/banner_ring.png" width="760" alt="조선퇴마록 — 견습 복돌·연이를 가운데 두고 퇴마사 일곱이 둘러서고, 바깥 고리에 막 보스 열다섯"></p>
+<p align="center"><img src="docs/img/banner-v22.3.png" width="760" alt="조선퇴마록 — 견습 복돌·연이를 가운데 두고 퇴마사 일곱이 둘러서고, 바깥 고리에 막 보스 열다섯"></p>
 
 # 조선퇴마록 (朝鮮退魔錄)
 
@@ -6,8 +6,8 @@
 
 **▶ [바로 플레이](https://fullcharge13.github.io/Joseon-Exorcism-Game/)** · 무료 · 설치·로그인 없음 · 한국어 / 简体中文
 
-<p align="center"><img src="docs/img/card-01.png" alt="카드 1: 요괴가 들끓는 조선 팔도를 퇴마사가 걷는다 — 제4막 보스전 화면" width="100%"></p>
-<p align="center"><img src="docs/img/card-02.png" alt="카드 2: 일곱 퇴마사, 여섯 번의 전직 — 퇴마사 7 · 전직 갈래 14 · 직업 기술 84" width="49%"> <img src="docs/img/card-03.png" alt="카드 3: 한양 저잣거리에서 의주 압록강까지 — 막 15 · 요괴 99 · 배경음 31" width="49%"><br><img src="docs/img/card-04.png" alt="카드 4: 고르고, 진화하고, 견습과 함께 — 무기 36 · 보패 29 · 과업 142" width="49%"> <img src="docs/img/card-05.png" alt="카드 5: 휴대폰 하나면 바로 출정 — 주소와 QR, 홈 화면에 추가" width="49%"></p>
+<p align="center"><img src="docs/img/card-01-v22.3.png" alt="카드 1: 요괴가 들끓는 조선 팔도를 퇴마사가 걷는다 — 제4막 보스전 화면" width="100%"></p>
+<p align="center"><img src="docs/img/card-02-v22.3.png" alt="카드 2: 일곱 퇴마사, 여섯 번의 전직 — 퇴마사 7 · 전직 갈래 14 · 직업 기술 84" width="49%"> <img src="docs/img/card-03-v22.3.png" alt="카드 3: 한양 저잣거리에서 의주 압록강까지 — 막 15 · 요괴 99 · 배경음 31" width="49%"><br><img src="docs/img/card-04-v22.3.png" alt="카드 4: 고르고, 진화하고, 견습과 함께 — 무기 36 · 보패 29 · 과업 142" width="49%"> <img src="docs/img/card-05-v22.3.png" alt="카드 5: 휴대폰 하나면 바로 출정 — 주소와 QR, 홈 화면에 추가" width="49%"></p>
 
 ## 한눈에 보기
 
@@ -16,7 +16,7 @@
 - **성장**: 무기 36(진화 36 · 합공 16) · 보패 29 · 신령 축복 12 · 산짐승 동무 3 · 2부 견습 복돌·연이
 - **오래 하기**: 과업 142 · 설화 출정 3 · 끝없는 밤 · 퇴마사 본부와 기록관
 - **소리와 그림**: 국악풍 배경음 31곡(코드로 작곡) · 모든 그림은 코드로 그린 도트(이미지 파일 없음)
-- **서버 없음**: 진행은 이 기기 브라우저에만 저장(파일로 내보내 옮기기) · 판 v22.2
+- **서버 없음**: 진행은 이 기기 브라우저에만 저장(파일로 내보내 옮기기) · 판 v22.3
 
 ## 세계관
 

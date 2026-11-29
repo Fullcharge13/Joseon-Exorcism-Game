@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v22.0",
+ "version": "v22.3",
  "kinds": [
   {
    "kind": "char",
@@ -2071,7 +2071,7 @@ window.ASSETS = {
    "name": "강철이",
    "used": "제3막",
    "file": "img/enemy/gangcheol.png",
-   "w": 12,
+   "w": 14,
    "h": 11,
    "fileR": "img/enemy/gangcheol@r.png",
    "readme": [
@@ -2099,8 +2099,8 @@ window.ASSETS = {
    "name": "어둑시니",
    "used": "제5막",
    "file": "img/enemy/eoduk.png",
-   "w": 8,
-   "h": 10,
+   "w": 12,
+   "h": 12,
    "fileR": "img/enemy/eoduk@r.png",
    "readme": [
     "docs/img/e_eoduk.png"
@@ -2113,7 +2113,7 @@ window.ASSETS = {
    "name": "불가사리",
    "used": "제6막",
    "file": "img/enemy/bulgasari.png",
-   "w": 12,
+   "w": 14,
    "h": 11,
    "fileR": "img/enemy/bulgasari@r.png",
    "readme": [
@@ -2169,8 +2169,8 @@ window.ASSETS = {
    "name": "그슨대",
    "used": "제10막",
    "file": "img/enemy/geuseunde.png",
-   "w": 8,
-   "h": 10,
+   "w": 12,
+   "h": 16,
    "fileR": "img/enemy/geuseunde@r.png",
    "readme": [
     "docs/img/e_geuseunde.png"
@@ -2356,7 +2356,8 @@ window.ASSETS = {
    "fileR": "img/enemy/bifang@r.png",
    "readme": [
     "docs/img/e_bifang.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2369,7 +2370,8 @@ window.ASSETS = {
    "fileR": "img/enemy/jaeng@r.png",
    "readme": [
     "docs/img/e_jaeng.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2382,7 +2384,8 @@ window.ASSETS = {
    "fileR": "img/enemy/gojo@r.png",
    "readme": [
     "docs/img/e_gojo.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2395,7 +2398,8 @@ window.ASSETS = {
    "fileR": "img/enemy/munyo@r.png",
    "readme": [
     "docs/img/e_munyo.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2408,7 +2412,8 @@ window.ASSETS = {
    "fileR": "img/enemy/hara@r.png",
    "readme": [
     "docs/img/e_hara.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2421,7 +2426,8 @@ window.ASSETS = {
    "fileR": "img/enemy/jeoyeo@r.png",
    "readme": [
     "docs/img/e_jeoyeo.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2434,7 +2440,8 @@ window.ASSETS = {
    "fileR": "img/enemy/heumwon@r.png",
    "readme": [
     "docs/img/e_heumwon.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2447,7 +2454,8 @@ window.ASSETS = {
    "fileR": "img/enemy/seogeo@r.png",
    "readme": [
     "docs/img/e_seogeo.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2460,7 +2468,8 @@ window.ASSETS = {
    "fileR": "img/enemy/jangu@r.png",
    "readme": [
     "docs/img/e_jangu.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2473,7 +2482,8 @@ window.ASSETS = {
    "fileR": "img/enemy/buje@r.png",
    "readme": [
     "docs/img/e_buje.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2486,7 +2496,8 @@ window.ASSETS = {
    "fileR": "img/enemy/che@r.png",
    "readme": [
     "docs/img/e_che.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2499,7 +2510,8 @@ window.ASSETS = {
    "fileR": "img/enemy/onghwa@r.png",
    "readme": [
     "docs/img/e_onghwa.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2512,7 +2524,8 @@ window.ASSETS = {
    "fileR": "img/enemy/mabok@r.png",
    "readme": [
     "docs/img/e_mabok.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2525,7 +2538,8 @@ window.ASSETS = {
    "fileR": "img/enemy/myeongsa@r.png",
    "readme": [
     "docs/img/e_myeongsa.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2538,7 +2552,8 @@ window.ASSETS = {
    "fileR": "img/enemy/jegeon@r.png",
    "readme": [
     "docs/img/e_jegeon.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2551,7 +2566,8 @@ window.ASSETS = {
    "fileR": "img/enemy/biyu@r.png",
    "readme": [
     "docs/img/e_biyu.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2564,7 +2580,8 @@ window.ASSETS = {
    "fileR": "img/enemy/hyeongcheon@r.png",
    "readme": [
     "docs/img/e_hyeongcheon.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2577,7 +2594,8 @@ window.ASSETS = {
    "fileR": "img/enemy/sangryu@r.png",
    "readme": [
     "docs/img/e_sangryu.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2590,7 +2608,8 @@ window.ASSETS = {
    "fileR": "img/enemy/hwasa@r.png",
    "readme": [
     "docs/img/e_hwasa.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2603,7 +2622,8 @@ window.ASSETS = {
    "fileR": "img/enemy/jegang@r.png",
    "readme": [
     "docs/img/e_jegang.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2616,7 +2636,8 @@ window.ASSETS = {
    "fileR": "img/enemy/gunggi@r.png",
    "readme": [
     "docs/img/e_gunggi.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2629,7 +2650,8 @@ window.ASSETS = {
    "fileR": "img/enemy/chokeum@r.png",
    "readme": [
     "docs/img/e_chokeum.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2642,7 +2664,8 @@ window.ASSETS = {
    "fileR": "img/enemy/hyo@r.png",
    "readme": [
     "docs/img/e_hyo.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2655,7 +2678,8 @@ window.ASSETS = {
    "fileR": "img/enemy/yeongeo@r.png",
    "readme": [
     "docs/img/e_yeongeo.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2682,7 +2706,8 @@ window.ASSETS = {
    "fileR": "img/enemy/juyeom@r.png",
    "readme": [
     "docs/img/e_juyeom.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "enemy",
@@ -2695,7 +2720,8 @@ window.ASSETS = {
    "fileR": "img/enemy/go@r.png",
    "readme": [
     "docs/img/e_go.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "npc",
@@ -7020,7 +7046,8 @@ window.ASSETS = {
    "h": 72,
    "readme": [
     "docs/img/task_n_enter.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "task",
@@ -7031,7 +7058,8 @@ window.ASSETS = {
    "h": 72,
    "readme": [
     "docs/img/task_n_kaesong.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "task",
@@ -7042,7 +7070,8 @@ window.ASSETS = {
    "h": 72,
    "readme": [
     "docs/img/task_n_clear.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "task",
@@ -7053,7 +7082,8 @@ window.ASSETS = {
    "h": 72,
    "readme": [
     "docs/img/task_n_ending.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "task",
@@ -7064,7 +7094,8 @@ window.ASSETS = {
    "h": 72,
    "readme": [
     "docs/img/task_n_loop.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "task",
@@ -7075,7 +7106,8 @@ window.ASSETS = {
    "h": 72,
    "readme": [
     "docs/img/task_n_clear3.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "task",
@@ -7086,7 +7118,8 @@ window.ASSETS = {
    "h": 72,
    "readme": [
     "docs/img/task_dogam95.png"
-   ]
+   ],
+   "since": "v22.0"
   },
   {
    "kind": "prop",

@@ -10,8 +10,8 @@
 | `python3 tools/i18n_extract.py` | 한글이 든 문자열을 모두 훑어 센다(표·감싼 문구 포함, 대략의 양 보기) |
 | `python3 tools/i18n_keys.py` | 번역할 원문 전체(데이터 표·`_t` 열쇠·화면 틀 글)를 `docs/i18n/원문.json`으로(v18.1). `NODE_PATH`는 `i18n_wrap.js`와 같음 |
 | `python3 tools/i18n_todo.py [영역] [--n N]` | 간체 사전(`src/i18n/zh/*.json`)에 아직 없는 원문을 영역별로 보인다 |
-| `python3 tools/banner.py` | README 맨 위 그림 `docs/img/banner_ring.png`(960×460)을 다시 만든다(v22.2). 퇴마사 일곱·견습 둘·막 보스 열다섯을 빌드된 `index.html`에서 뽑아 원형 대형으로, 제목 글씨는 `docs/img/banner_title.png`. 같은 게임이면 같은 그림. GitHub 휴대폰 앱은 같은 이름의 그림을 오래 기억하므로, 그림을 크게 바꿀 땐 파일 이름도 바꾼다(v22.2+에서 `banner.png` → `banner_ring.png`로 바꾼 까닭) |
-| `python3 tools/cards.py` | README 카드뉴스 `docs/img/card-01~05.png`(1620×1000) 다섯 장을 만든다(v22.2). 게임을 휴대폰 크기로 열어 무적으로 빨리 감으며(`tools/cards_ff.js`) 제4막 보스전·제11막 견습 레벨업 창을 찍고, 퇴마사·견습·막 보스 그림을 뽑아 카드에 얹는다. 30초 남짓. 카드 글의 숫자는 손으로 적혀 있으니 게임이 바뀌면 함께 고친다 |
+| `python3 tools/banner.py` | README 맨 위 그림 `docs/img/banner-<판>.png`(960×460)을 다시 만들고 README 주소도 바꾼다(v22.2, 판 번호 이름 v22.3). 퇴마사 일곱·견습 둘·막 보스 열다섯을 빌드된 `index.html`에서 뽑아 원형 대형으로, 제목 글씨는 `docs/img/banner_title.png`. 같은 게임이면 같은 그림. GitHub 휴대폰 앱이 같은 이름의 그림을 오래 기억해서 이름에 판 번호를 붙인다(`tools/readme_img.py`). 끝에 README가 더는 가리키지 않는 옛 그림 이름을 알려 준다 |
+| `python3 tools/cards.py` | README 카드뉴스 `docs/img/card-01~05-<판>.png`(1620×1000) 다섯 장을 만들고 README 주소도 바꾼다(v22.2, 판 번호 이름 v22.3). 게임을 휴대폰 크기로 열어 무적으로 빨리 감으며(`tools/cards_ff.js`) 제4막 보스전·제11막 견습 레벨업 창을 찍고, 퇴마사·견습·막 보스 그림을 뽑아 카드에 얹는다. 30초 남짓. 카드 글의 숫자는 손으로 적혀 있으니 게임이 바뀌면 함께 고친다 |
 | `tools/split_once.py` | v18.0에서 한 번 쓴 나누기 도구(기록용, 다시 쓰지 않음) |
 | `npx prettier@3.3.3 --write "src/js/*.js"` | 코드 모양 맞추기(v20.0, 설정 `.prettierrc.json`). 고친 뒤 `python3 build.py`. 문법 나무는 바뀌지 않는다 |
 

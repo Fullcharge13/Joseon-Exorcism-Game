@@ -691,6 +691,68 @@ const TPL = {
     'AAAAAAAA',
     '.A.AA.A.'
   ],
+  // v22.3 어둑시니: 쳐다볼수록 부풀어 오르는 둥근 어둠(금빛 눈·보랏빛 연기 C)
+  gloom: [
+    '...C...C....',
+    '....C.C..C..',
+    '...CCAAACC..',
+    '..CAAAAAAAC.',
+    '.CAAAAAAAAAC',
+    '.CAyyAAAyyAC',
+    'CAAAyAAAyAAC',
+    'CAAAAAAAAAAC',
+    'CAAACCCCAAAC',
+    '.CAAAAAAAAC.',
+    '..CCACACCC..',
+    '.C..C..C..C.'
+  ],
+  // v22.3 그슨대: 밤길을 막고 선 키 큰 그림자, 두 팔을 벌려 덮침(붉은 눈·팔 C)
+  tallshade: [
+    '.....AA.....',
+    '....AAAA....',
+    '....ArrA....',
+    '....AAAA....',
+    '...AAAAAA...',
+    'C.AAAAAAAA.C',
+    'CAAAAAAAAAAC',
+    'C..AAAAAA..C',
+    'CC.AAAAAA.CC',
+    '...AAAAAA...',
+    '...AACAAA...',
+    '..AAAAAAAA..',
+    '..AAACAAAA..',
+    '.AAAAAAAAAA.',
+    '.AACAAAACAA.',
+    'A.A.AA.A.A.A'
+  ],
+  // v22.3 강철이: 뿔과 구름 갈기의 용 머리 짐승, 번개 무늬(B)
+  stormbeast: [
+    '..y.y.........',
+    '..yyy..w.w....',
+    '.AAAAAwwwww...',
+    'AAArAAwwAAAA..',
+    'wAAAAAAAAAAAA.',
+    'kwkAAAAyAAAAww',
+    '..AAAAyyAAyAww',
+    '..AAAAAyAyyAAw',
+    '..AAAAAAAyAAA.',
+    '..AA.AA..AA.A.',
+    '..kk.kk..kk.k.'
+  ],
+  // v22.3 불가사리: 길게 늘어진 코, 쇠바늘 돋은 등, 쇳빛 몸(B 어두운 쇠)
+  ironbeast: [
+    '.....k.k.k.k..',
+    '....kBkBkBkBk.',
+    '..BBAAAAAAAAAB',
+    '.BAwAAAAAAAAAA',
+    '.ArAAAAwAAAwAA',
+    'BAAAAAAAAAAAAk',
+    'BA.AAAAAAAAAA.',
+    'B..AAwAAAAwAA.',
+    'B..AAAAAAAAAA.',
+    'Bk.AAA.AA.AAA.',
+    '...kkk.kk.kkk.'
+  ],
   bear: [
     '.AA.......',
     'AAAA......',

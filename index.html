@@ -404,7 +404,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       <button class="btn ghost" id="labBtn" hidden>조합 시험장</button>
     </div>
     <p class="coinline" id="titleCoins"></p>
-    <p class="ver" id="verTag">v22.2</p>
+    <p class="ver" id="verTag">v22.3</p>
     <p class="hint">이동 <kbd>WASD</kbd> <kbd>방향키</kbd> · 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지 <kbd>ESC</kbd> · 상태창 <kbd>C</kbd><br>레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.<br>막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.<br>처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.</p>
   </section>
 
@@ -1476,6 +1476,68 @@ const TPL = {
     'AAAAAAAA',
     '.A.AA.A.'
   ],
+  // v22.3 어둑시니: 쳐다볼수록 부풀어 오르는 둥근 어둠(금빛 눈·보랏빛 연기 C)
+  gloom: [
+    '...C...C....',
+    '....C.C..C..',
+    '...CCAAACC..',
+    '..CAAAAAAAC.',
+    '.CAAAAAAAAAC',
+    '.CAyyAAAyyAC',
+    'CAAAyAAAyAAC',
+    'CAAAAAAAAAAC',
+    'CAAACCCCAAAC',
+    '.CAAAAAAAAC.',
+    '..CCACACCC..',
+    '.C..C..C..C.'
+  ],
+  // v22.3 그슨대: 밤길을 막고 선 키 큰 그림자, 두 팔을 벌려 덮침(붉은 눈·팔 C)
+  tallshade: [
+    '.....AA.....',
+    '....AAAA....',
+    '....ArrA....',
+    '....AAAA....',
+    '...AAAAAA...',
+    'C.AAAAAAAA.C',
+    'CAAAAAAAAAAC',
+    'C..AAAAAA..C',
+    'CC.AAAAAA.CC',
+    '...AAAAAA...',
+    '...AACAAA...',
+    '..AAAAAAAA..',
+    '..AAACAAAA..',
+    '.AAAAAAAAAA.',
+    '.AACAAAACAA.',
+    'A.A.AA.A.A.A'
+  ],
+  // v22.3 강철이: 뿔과 구름 갈기의 용 머리 짐승, 번개 무늬(B)
+  stormbeast: [
+    '..y.y.........',
+    '..yyy..w.w....',
+    '.AAAAAwwwww...',
+    'AAArAAwwAAAA..',
+    'wAAAAAAAAAAAA.',
+    'kwkAAAAyAAAAww',
+    '..AAAAyyAAyAww',
+    '..AAAAAyAyyAAw',
+    '..AAAAAAAyAAA.',
+    '..AA.AA..AA.A.',
+    '..kk.kk..kk.k.'
+  ],
+  // v22.3 불가사리: 길게 늘어진 코, 쇠바늘 돋은 등, 쇳빛 몸(B 어두운 쇠)
+  ironbeast: [
+    '.....k.k.k.k..',
+    '....kBkBkBkBk.',
+    '..BBAAAAAAAAAB',
+    '.BAwAAAAAAAAAA',
+    '.ArAAAAwAAAwAA',
+    'BAAAAAAAAAAAAk',
+    'BA.AAAAAAAAAA.',
+    'B..AAwAAAAwAA.',
+    'B..AAAAAAAAAA.',
+    'Bk.AAA.AA.AAA.',
+    '...kkk.kk.kkk.'
+  ],
   bear: [
     '.AA.......',
     'AAAA......',
@@ -2220,18 +2282,18 @@ const EN = {
     n: '강철이',
     c: 'b',
     st: 3,
-    t: 'beast',
+    t: 'stormbeast', // v22.3 불가사리(beast)와 다른 모습
     A: '#2c4a7a',
     B: '#e0b048',
     d: '바람과 비, 우박을 몰고 다니는 짐승.'
   },
   imugi: {n: '이무기', c: 'b', st: 4, t: 'serpent', A: '#2f7d6b', proc: 'imugi', d: '용이 되지 못한 큰 뱀.'},
-  eoduk: {n: '어둑시니', c: 'b', st: 5, t: 'shadow', A: '#0a0810', proc: 'eoduk', d: '쳐다볼수록 커지는 어둠.'},
+  eoduk: {n: '어둑시니', c: 'b', st: 5, t: 'gloom', A: '#0a0810', pal: {C: '#5a3a7a'}, proc: 'eoduk', d: '쳐다볼수록 커지는 어둠.'},
   bulgasari: {
     n: '불가사리',
     c: 'b',
     st: 6,
-    t: 'beast',
+    t: 'ironbeast', // v22.3 강철이와 다른 모습
     A: '#8a8494',
     B: '#4a4552',
     d: '쇠를 먹고 커지는 괴물. 불에 타지 않는다.'
@@ -2243,8 +2305,9 @@ const EN = {
     n: '그슨대',
     c: 'b',
     st: 10,
-    t: 'shadow',
+    t: 'tallshade', // v22.3 어둑시니와 다른 모습
     A: '#100c14',
+    pal: {C: '#4a3a5e'},
     proc: 'geuseunde',
     d: '밤길을 막아서는 거대한 검은 그림자.'
   }
@@ -8711,7 +8774,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v22.2',
+const GAME_VER = 'v22.3',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};

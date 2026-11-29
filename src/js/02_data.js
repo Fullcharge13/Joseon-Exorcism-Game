@@ -537,18 +537,18 @@ const EN = {
     n: '강철이',
     c: 'b',
     st: 3,
-    t: 'beast',
+    t: 'stormbeast', // v22.3 불가사리(beast)와 다른 모습
     A: '#2c4a7a',
     B: '#e0b048',
     d: '바람과 비, 우박을 몰고 다니는 짐승.'
   },
   imugi: {n: '이무기', c: 'b', st: 4, t: 'serpent', A: '#2f7d6b', proc: 'imugi', d: '용이 되지 못한 큰 뱀.'},
-  eoduk: {n: '어둑시니', c: 'b', st: 5, t: 'shadow', A: '#0a0810', proc: 'eoduk', d: '쳐다볼수록 커지는 어둠.'},
+  eoduk: {n: '어둑시니', c: 'b', st: 5, t: 'gloom', A: '#0a0810', pal: {C: '#5a3a7a'}, proc: 'eoduk', d: '쳐다볼수록 커지는 어둠.'},
   bulgasari: {
     n: '불가사리',
     c: 'b',
     st: 6,
-    t: 'beast',
+    t: 'ironbeast', // v22.3 강철이와 다른 모습
     A: '#8a8494',
     B: '#4a4552',
     d: '쇠를 먹고 커지는 괴물. 불에 타지 않는다.'
@@ -560,8 +560,9 @@ const EN = {
     n: '그슨대',
     c: 'b',
     st: 10,
-    t: 'shadow',
+    t: 'tallshade', // v22.3 어둑시니와 다른 모습
     A: '#100c14',
+    pal: {C: '#4a3a5e'},
     proc: 'geuseunde',
     d: '밤길을 막아서는 거대한 검은 그림자.'
   }

@@ -1,4 +1,4 @@
-"""README 카드뉴스(docs/img/card-01~05.png, 1620×1000) 만들기 (v22.2)
+"""README 카드뉴스(docs/img/card-01~05-<판>.png, 1620×1000) 만들기 (v22.2, 판 번호 이름 v22.3)
 
 1) 빌드된 index.html을 휴대폰 크기(390×844, 2배)로 열어 무적으로 빨리 감으며 실제 게임 화면을 찍고
    (제4막 보스전 · 제11막 레벨업 창의 견습 카드), 2) 게임의 그리기 함수로 퇴마사·견습·막 보스 그림을 뽑아
@@ -6,9 +6,10 @@
   python3 tools/cards.py      # 3분 남짓. 판이 매번 조금씩 달라 게임 화면은 찍을 때마다 다를 수 있다
 글꼴은 이 컴퓨터의 Noto Sans CJK KR, 제목 글씨는 docs/img/banner_title.png.
 """
-import pathlib,base64,tempfile
+import pathlib,base64,tempfile,sys
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(ROOT/'tools')); import readme_img as RI
 b64=lambda p:'data:image/png;base64,'+base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 RUN="""([cond,maxs])=>{const R=window.__ff;let dec=0;const t0=performance.now();const c=new Function('return ('+cond+')');
   while(performance.now()-t0<maxs*1000){ if(c())return 'ok';
@@ -88,7 +89,7 @@ with sync_playwright() as p:
     g=br.new_page(); g.goto((ROOT/'index.html').as_uri()); g.wait_for_timeout(800)
     S=g.evaluate("""()=>{const o={};const U=l=>big(charSpr(l).n,1);
       for(const id in CHARS){o[id]=U(CHARS[id].look);o[id+'6']=U(CHARS[id].branches[0].tiers[5].look);o[id+'6b']=U(CHARS[id].branches[1].tiers[5].look);}
-      o.boy=U(AP_KIDS.boy.look);o.girl=U(AP_KIDS.girl.look);o.bosses=STAGES.map(s=>[big(ESPR[s.boss].n,1),s.sub,EN[s.boss].n]);
+      o.boy=U(AP_KIDS.boy.look);o.girl=U(AP_KIDS.girl.look);o.bosses=STAGES.map(s=>[big(ESPR[s.boss].n,1),s.sub,EN[s.boss].n,ESPR[s.boss].n.width,ESPR[s.boss].n.height]);
       o.names=Object.fromEntries(Object.keys(CHARS).map(k=>[k,CHARS[k].name]));return o;}""")
     sizes=g.evaluate("()=>[charSpr(CHARS.seonbi.look).n.width,charSpr(CHARS.seonbi.look).n.height]")
     g.close()
@@ -116,9 +117,9 @@ with sync_playwright() as p:
     cards.append(page(2,body))
     # 3 막과 요괴
     bg=''
-    for i,(u,sub,nm) in enumerate(S['bosses']):
+    for i,(u,sub,nm,bw,bh) in enumerate(S['bosses']):
         x=960+(i%5)*120; y=150+(i//5)*270
-        bg+=spr(u,x,y,7)+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
+        bg+=spr(u,x+(14-bw)*7//2,y+(16-bh)*7-7,7,bw,bh)  # v22.3 그림 제 크기(늘이지 않음), 발끝을 맞춤+f"<div class=cap style='left:{x-20}px;top:{y+112}px;width:140px;font-size:20px'>{sub}<br><span style='color:#efe6d2'>{nm}</span></div>"
     body=f"""<div class=left><div class=kick>1부 조선 팔도 · 2부 압록강까지</div>
       <div class=h>한양 저잣거리에서<br>의주 <em>압록강</em>까지</div>
       <div class=sub>1부는 『한국 요괴 도감』의 요괴와 열 막<br>2부는 『산해경』의 요괴와 다섯 막</div></div>
@@ -146,6 +147,6 @@ with sync_playwright() as p:
     cards.append(page(5,body))
     pg=br.new_page(viewport={'width':1620,'height':1000})
     for i,h in enumerate(cards,1):
-        pg.set_content(h); pg.wait_for_timeout(300); pg.screenshot(path=str(ROOT/'docs'/'img'/f'card-{i:02d}.png'))
+        pg.set_content(h); pg.wait_for_timeout(300); pg.screenshot(path=str(RI.out_path(f'card-{i:02d}'))); RI.point_readme(f'card-{i:02d}',[f'card-{i:02d}.png'])
     br.close()
-print('카드뉴스 5장 → docs/img/card-01~05.png')
+print('카드뉴스 5장 →',RI.out_path('card-01').name,'…'); print('README가 더는 가리키지 않는 옛 카드:',RI.stale(['card-']))
