@@ -2000,6 +2000,7 @@ function openSettings(from) {
   $('#setBgm').value = s.bgm;
   $('#setShake').checked = s.shake;
   $('#setNums').checked = s.nums;
+  $('#setApTalk').checked = s.apTalk;
   $('#setFlash').checked = s.flash;
   $('#setFxA').value = String(s.fxA);
   $('#setScale').value = s.scale;
@@ -2058,6 +2059,11 @@ function bindSettings() {
   };
   $('#setNums').onchange = e => {
     s.nums = e.target.checked;
+    save();
+  };
+  $('#setApTalk').onchange = e => {
+    s.apTalk = e.target.checked; // v22.5 견습 말풍선
+    if (!s.apTalk && G && G.ap) G.ap.say = null;
     save();
   };
   $('#setFlash').onchange = e => {

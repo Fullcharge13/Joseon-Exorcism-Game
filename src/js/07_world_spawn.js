@@ -1558,6 +1558,7 @@ function spawnBoss(id, isMid) {
   if (isMid && G.mods.eliteWithMid) spawnElite();
   toast(`${isMid ? _t('중간 보스') : _t('막 보스')} · ${E.n}`, 'big red');
   snd(80, 0.6, 'sawtooth', 0.06);
+  if (!isMid && G.ap) apSay('boss'); // v22.5 견습 말풍선
 }
 const bnm = e => e.taleN || EN[e.bossKind].n;
 function bossAI(e, dt) {
@@ -1628,6 +1629,7 @@ function bossDown(e) {
   G.boss = null;
   G.bossDone = true;
   $('#bossbar').hidden = true;
+  if (G.ap) apSay('bossKill'); // v22.5
   if (G.mode === 'normal' && (G.stage === 4 || G.stage === 9 || G.stage === 14)) {
     G.rs.mak = (G.rs.mak || 0) + 1;
     setTimeout(() => toast(_t('마을에서 막걸리 한 병을 보내왔다')), 900);
@@ -2000,7 +2002,10 @@ function update(dt) {
         const amt = 30 * P.tteokM,
           share = typeof apCanEat === 'function' && apCanEat();
         heal(share ? amt * 0.5 : amt);
-        if (share) apHeal(amt * 0.5);
+        if (share) {
+          apHeal(amt * 0.5);
+          apSay('tteok'); // v22.5
+        }
         G.rs.tteok++;
         particle(P.x, P.y, '#7fe0a0', 8, 40);
         snd(660, 0.1, 'triangle');

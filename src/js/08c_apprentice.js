@@ -86,6 +86,11 @@ function apStage() {
   A.cd = 0.5;
   A.x = G.P.x - 16;
   A.y = G.P.y + 4;
+  A.say = null; // v22.5 막이 바뀌면 그 막 이야기 한마디
+  A.lastT = -99;
+  A.lowSaid = false;
+  A.talkT = apIdleNext();
+  apSay('st' + (G.stage % 15));
 }
 function apHit(d) {
   const A = G.ap;
@@ -100,9 +105,11 @@ function apHit(d) {
   if (A.downs >= 3) {
     A.hidden = true;
     toast(_t('{n:을} 덤불 뒤에 숨겼다 · 다음 막에', {n: AP_KIDS[A.kid].n})); // 휴대폰 폭(검토 지적: big은 잘림)
+    apSay('hide'); // v22.5
   } else {
     A.down = true;
     toast(_t('{n:이} 쓰러졌다 · 곁에서 5초', {n: AP_KIDS[A.kid].n}), 'red');
+    apSay('down');
   }
 }
 /* 견습 피해는 최근 20초의 초당 피해(보스 포함, G.rs.dmg 합의 증가)에 맞춘다 — 조정 2: 보스 제외(playerDps)로는 2부 피해 대부분인 보스전이 빠져 비중 0.3~2%. 조정 1 전에는 — 2부엔 퇴마사가 이미 다 커서 고정 수치로는 비중이 0.2%뿐이었음(조정 1).
@@ -255,6 +262,7 @@ function apTick(dt) {
   A.white = Math.max(0, (A.white || 0) - dt);
   A.ph = (A.ph || 0) + dt;
   apDpsTick(dt);
+  apTalkTick(dt); // v22.5 말풍선
   if (A.hidden) {
     A.x = P.x - 16;
     A.y = P.y + 4;
@@ -268,6 +276,7 @@ function apTick(dt) {
         A.rev = 0;
         A.hp = A.maxHp * 0.5;
         toast(_t('{n:이} 깨어났다', {n: AP_KIDS[A.kid].n}));
+        apSay('wake'); // v22.5
         particle(A.x, A.y - 6, '#e0b048', 8, 40, 0.4);
       }
     }
@@ -484,6 +493,7 @@ function drawApFx(f) {
 /* 그리기(펫 다음) */
 function drawAp() {
   const A = G.ap;
+  if (A && A.hidden) drawApSay(); // v22.5 숨을 때 한마디는 숨은 자리에
   if (!A || A.hidden) return;
   const pk = entK() * 0.8,
     s = charSpr(AP_KIDS[A.kid].look);
@@ -522,6 +532,7 @@ function drawAp() {
   b.fillRect(x0 - 1, y0 - 1, w + 2, 4);
   b.fillStyle = A.hp / A.maxHp > 0.35 ? '#9af0b0' : '#ff8a6a';
   b.fillRect(x0, y0, Math.round((w * A.hp) / A.maxHp), 2);
+  drawApSay(); // v22.5
 }
 /* 칸 줄(왼쪽 위) 앞에 붙는 견습 칸 둘 */
 function apSlotsHTML() {
@@ -534,6 +545,132 @@ function apSlotsHTML() {
     `<div class="slot" title="${K.n} · ${W.n}">${seal(W.g, W.col)}<b>${A.w.lv}</b></div>` +
     (A.p ? `<div class="slot" title="${K.n} · ${APD[A.p.id].n}">${seal(APD[A.p.id].g, APD[A.p.id].col)}<b>${A.p.lv}</b></div>` : '')
   );
+}
+/* ---- v22.5 견습 말풍선: 상황 대사 + 잡담(35~50초) · 직업별 호칭 ---- */
+/* 호칭: 나리(지위 높은 이를 높여 부르던 말), 만신님(무당을 높여 부르는 말), 행수님(한 무리의 우두머리).
+   기생·백정은 아이마다 가까운 사람을 부르는 말 — 백정을 높낮이 없이 부르는 것이 「형평」의 뜻과 맞음(백정 설계 원칙) */
+const AP_HON = {
+  seonbi: ['나리', '나리'],
+  uiwon: ['의원님', '의원님'],
+  mudang: ['만신님', '만신님'],
+  jangsu: ['장군님', '장군님'],
+  gisaeng: ['누님', '언니'],
+  sangin: ['행수님', '행수님'],
+  baekjeong: ['형님', '오라버니']
+};
+function apHon(cid, kid) {
+  const h = AP_HON[cid] || ['스승님', '스승님'];
+  return _t(h[kid === 'girl' ? 1 : 0]);
+}
+/* {h} = 호칭. 한 줄 17자 이내(휴대폰 말풍선). st10~st14 = 제11~15막 시작 */
+const AP_TALK = {
+  boy: {
+    st10: ['여기서부터 북쪽 길이래요!', '사신들도 여기서 쉬었대요.'],
+    st11: ['임진강 나루예요. 배 타요?', '물에서 뭐가 올라와요!'],
+    st12: ['고려 옛 서울이래요!', '송악산이 엄청 커요.'],
+    st13: ['대동강이다! 넓다!', '평양성 성벽 좀 봐요!'],
+    st14: ['강만 건너면 끝이에요!', '{h}, 마지막이죠?'],
+    boss: ['저, 저게 뭐예요?!', '{h}, 큰 놈이 와요!', '제가 앞에서 막을게요!'],
+    bossKill: ['우리가 해냈다!', '{h}, 최고예요!', '봤죠? 저도 쳤어요!'],
+    down: ['으… 별이 보여요…', '조, 조금만 쉴게요…'],
+    wake: ['{h} 덕에 살았어요!', '다시 싸울 수 있어요!', '헤헤, 멀쩡해요!'],
+    hide: ['덤불에서 기다릴게요…'],
+    tteok: ['반쪽은 제 거죠?', '떡이다! 고마워요!', '힘이 불끈 나요!'],
+    low: ['{h}! 피하세요!', '{h}, 떡 먹어요, 떡!'],
+    idle: ['목검이 좀 무거워졌어요.', '배고파요…', '{h}, 저 키 컸죠?', '요괴 하나도 안 무서워요!', '엄마가 보고 싶어요.', '저도 퇴마사 될래요!', '발바닥이 아파요…', '{h}, 저기 반딧불!']
+  },
+  girl: {
+    st10: ['홍제원… 길손이 쉬던 곳이죠.', '북쪽 바람이 차요.'],
+    st11: ['나루에 배가 하나도 없어요.', '강 안개가 이상해요.'],
+    st12: ['고려의 옛 도읍이래요.', '여기 사람들은 다 어디 갔죠?'],
+    st13: ['대동강 물이 차가워 보여요.', '성문이 닫혀 있어요.'],
+    st14: ['{h}, 강물이 무서워요.', '여기가 마지막이에요.'],
+    boss: ['{h}, 조심하세요!', '저 요괴, 책에서 봤어요!', '뒤는 제가 볼게요.'],
+    bossKill: ['휴… 다친 데 없으세요?', '{h}, 정말 대단해요.', '이제 좀 조용하네요.'],
+    down: ['눈앞이 빙빙…', '{h}… 미안해요…'],
+    wake: ['고마워요, {h}.', '이제 괜찮아요.', '다음엔 더 조심할게요.'],
+    hide: ['여기 숨어 있을게요.'],
+    tteok: ['떡이 아직 따뜻해요.', '나눠 주셔서 고마워요.', '{h}도 많이 드세요.'],
+    low: ['{h}, 무리하지 마세요…', '{h}! 떡을 찾아요!'],
+    idle: ['집에 있는 동생이 보고 싶어요.', '별이 참 많네요.', '새총 솜씨 늘었죠?', '{h}, 이 풀 약초예요?', '발소리가 너무 커요.', '저 글자 배우고 싶어요.', '{h}, 힘드시죠?', '달이 밝아요.']
+  }
+};
+const AP_SAY_T = 2.6, // 말풍선 보이는 시간
+  AP_GAP = 4; // 말과 말 사이 최소(잡담)
+function apIdleNext() {
+  return 35 + rand() * 15;
+}
+/* 대사 하나: 설정을 끄면·숨었으면(숨을 때 대사 말고) 조용. 상황 대사는 지난 말 1.5초 뒤면 바로, 잡담은 4초 뒤부터 */
+function apSay(kind) {
+  const A = G.ap;
+  if (!A || !meta.set.apTalk) return;
+  if (A.hidden && kind !== 'hide') return;
+  const now = G.time,
+    gap = now - (A.lastT === undefined ? -99 : A.lastT);
+  if (gap < (kind === 'idle' ? AP_GAP : 1.5) && kind !== 'hide' && kind !== 'down' && kind !== 'wake') return;
+  const pool = (AP_TALK[A.kid] || {})[kind];
+  if (!pool || !pool.length) return;
+  let i = (rand() * pool.length) | 0;
+  if (pool.length > 1 && A.lastLine === kind + i) i = (i + 1) % pool.length; // 같은 대사 연달아 안 나옴
+  A.lastLine = kind + i;
+  A.lastT = now;
+  A.talkT = apIdleNext();
+  A.say = {text: _t(pool[i], {h: apHon(G.cid, A.kid)}).replace(/\{h\}/g, apHon(G.cid, A.kid)), t: AP_SAY_T, kind, x: A.x, y: A.y};
+}
+function apTalkTick(dt) {
+  const A = G.ap;
+  if (!A) return;
+  if (A.say) {
+    A.say.t -= dt;
+    if (!A.hidden) {
+      A.say.x = A.x;
+      A.say.y = A.y;
+    }
+    if (A.say.t <= 0) A.say = null;
+  }
+  if (A.hidden || A.down) return;
+  const P = G.P;
+  if (P.hp < P.maxHp * 0.3) {
+    if (!A.lowSaid) {
+      A.lowSaid = true;
+      apSay('low');
+    }
+  } else if (P.hp > P.maxHp * 0.5) A.lowSaid = false; // 다시 50% 위로 올라와야 또 말함
+  A.talkT = (A.talkT === undefined ? apIdleNext() : A.talkT) - dt;
+  if (A.talkT <= 0) {
+    if (!A.say) apSay('idle');
+    A.talkT = Math.max(A.talkT, 0) + (A.say && A.say.kind === 'idle' ? 0 : 3); // 말하지 못했으면 3초 뒤 다시
+    if (A.say && A.say.kind === 'idle' && A.say.t >= AP_SAY_T - 0.001) A.talkT = apIdleNext();
+  }
+}
+/* 머리 위 말풍선(한지색, 한 줄). 화면 가장자리에서 잘리지 않게 안쪽으로 */
+function drawApSay() {
+  const A = G.ap,
+    S0 = A && A.say;
+  if (!S0) return;
+  const al = Math.min(1, S0.t / 0.3, (AP_SAY_T - S0.t) / 0.15 + 0.2);
+  b.save();
+  b.globalAlpha = Math.max(0, al);
+  b.font = 'bold 8px ' + FD(); // 게임 글꼴(언어에 맞춤)
+  const tw = Math.ceil(b.measureText(S0.text).width),
+    w = tw + 8,
+    h = 12,
+    view = typeof RCX === 'number' ? [RCX, RCY] : [S0.x - W / 2, S0.y - H / 2];
+  let x = Math.round(S0.x - w / 2),
+    y = Math.round(S0.y - 34);
+  x = Math.max(view[0] + 2, Math.min(view[0] + W - w - 2, x));
+  y = Math.max(view[1] + 2, y);
+  b.fillStyle = 'rgba(26,20,24,0.55)';
+  b.fillRect(x + 1, y + 1, w, h);
+  b.fillStyle = '#efe6d2';
+  b.fillRect(x, y, w, h);
+  b.fillRect(Math.round(S0.x) - 1, y + h, 3, 2);
+  b.fillRect(Math.round(S0.x), y + h + 2, 1, 1);
+  b.fillStyle = '#1a1418';
+  b.textAlign = 'left';
+  b.textBaseline = 'middle';
+  b.fillText(S0.text, x + 4, y + h / 2 + 0.5);
+  b.restore();
 }
 /* v22.2 상태창 「견습」 탭 */
 function apStatusHTML() {

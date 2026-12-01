@@ -13,6 +13,8 @@ const L10N_TABLES = () => ({
   AP_KIDS, // v22.1 견습
   AWD,
   APD,
+  AP_HON, // v22.5 견습 호칭·말풍선
+  AP_TALK,
   TASKS,
   CHARS,
   EN,
