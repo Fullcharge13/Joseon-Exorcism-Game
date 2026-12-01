@@ -396,10 +396,8 @@ const ITEMS = {
   mulmi: [...col(11, 0, 11, 'n'), [11, 12, 'x']]
 };
 const charCache = {};
-function charSpr(L) {
-  const key = JSON.stringify(L);
-  if (charCache[key]) return charCache[key];
-  const pal = {
+function charPal(L) {
+  return {
     ...PAL,
     H: L.H || '#1a1418',
     h: L.h || '#e0b048',
@@ -410,7 +408,60 @@ function charSpr(L) {
     P: '#7a4a2a', // v21.2.2 백정 가죽 앞치마
     Q: '#5a3420'
   };
-  return (charCache[key] = variants(mk(charGrid(L), pal)));
+}
+function charSpr(L) {
+  const key = JSON.stringify(L);
+  if (charCache[key]) return charCache[key];
+  return (charCache[key] = variants(mk(charGrid(L), charPal(L))));
+}
+/* v22.4 퇴마사 움직임 그림 — 그림을 돌리지 않고(도트가 깨짐, v17.2) 격자를 한 칸씩 옮겨 만든다.
+   stand 서 있기(원래 그림, 양옆 한 칸 여유) · walk 4장(내딛음·왼발 듦·내딛음·오른발 듦, 든 발 반대쪽 손이 한 칸 앞으로)
+   breathe 숨쉬기(머리·어깨가 한 칸 내려옴) · leanF 앞으로 기욺(방향 바꿀 때) · leanB 뒤로 젖혀짐(맞을 때). 오른쪽을 보는 그림 기준 */
+function heroGrids(L) {
+  const g = charGrid(L).map(r => '.' + r + '.'),
+    H = g.length,
+    W = g[0].length,
+    set = (f, y, x, c) => (f[y] = f[y].slice(0, x) + c + f[y].slice(x + 1)),
+    body = H - 7, // 몸 첫 줄
+    hy = H - 5, // 손 줄
+    feet = [...g[H - 1]].map((c, i) => (c === 'k' ? i : -1)).filter(i => i >= 0),
+    left = feet.filter(i => i < W / 2),
+    right = feet.filter(i => i >= W / 2),
+    hands = [...g[hy]].map((c, i) => (c === 's' ? i : -1)).filter(i => i >= 0);
+  const walk = ph => {
+    const f = [...g];
+    if (ph === 1 || ph === 3) {
+      for (const x of ph === 1 ? left : right) {
+        set(f, H - 2, x, 'k');
+        set(f, H - 1, x, '.');
+      }
+      const hx = ph === 1 ? hands[hands.length - 1] : hands[0]; // 든 발 반대쪽 손
+      if (hx !== undefined && f[hy - 1][hx] === '.') {
+        set(f, hy, hx, f[hy][hx + (hx < W / 2 ? 1 : -1)]);
+        set(f, hy - 1, hx, 's');
+      }
+    }
+    return f;
+  };
+  const shift = (r, d) => (d > 0 ? '.' + r.slice(0, -1) : r.slice(1) + '.'),
+    lean = d => g.map((r, y) => (y <= body + 1 ? shift(r, d) : r));
+  return {
+    stand: g,
+    walk: [0, 1, 2, 3].map(walk),
+    breathe: ['.'.repeat(W), ...g.slice(0, body + 1), ...g.slice(body + 2)],
+    leanF: lean(1),
+    leanB: lean(-1)
+  };
+}
+const heroCache = {},
+  HOP_T = 0.35; // 레벨업 깡충 길이(초)
+function heroFrames(L) {
+  const key = JSON.stringify(L);
+  if (heroCache[key]) return heroCache[key];
+  const G0 = heroGrids(L),
+    pal = charPal(L),
+    m = g => variants(mk(g, pal));
+  return (heroCache[key] = {stand: m(G0.stand), walk: G0.walk.map(m), breathe: m(G0.breathe), leanF: m(G0.leanF), leanB: m(G0.leanB)});
 }
 /* 모습 격자(글자 줄) — 모자·얼굴·몸 + 소매(C) + 앞치마(apron, 백정) + 든 물건. 시험이 화면 없이 봄 */
 const APRON = [[5, 7], [6, 7], [4, 8], [5, 8], [6, 8], [7, 8], [4, 9], [5, 9], [6, 9], [7, 9], [4, 10], [5, 10], [6, 10], [7, 10]];

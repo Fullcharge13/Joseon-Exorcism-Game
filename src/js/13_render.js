@@ -513,11 +513,30 @@ function drawHero() {
 }
 function drawHeroBody() {
   const P = G.P,
-    ps = charSpr(playerLook()),
-    pb = P.moving && Math.sin(G.time * 14) > 0 ? -1 : 0;
+    F = heroFrames(playerLook()),
+    k = entK(),
+    mo = meta.set.shake, // 「화면 흔들림」을 끄면 기울기·잔상도 끔
+    wf = Math.floor(G.time * 9) % 4;
+  // v22.4 걷기 4장 · 숨쉬기 · 기울기 · 깡충 · 잔상 (v17.2: 돌려 그리지 않음 — 격자를 옮긴 그림을 고름)
+  let s = F.stand,
+    dx = 0,
+    dy = 0;
+  if (P.hitT > 0 && mo) {
+    s = F.leanB;
+    dx = -(P.face || 1) * k;
+  } else if (P.turnT > 0 && mo) s = F.leanF;
+  else if (P.moving) s = F.walk[wf];
+  else if (G.time % 1.4 > 0.95) s = F.breathe;
+  if (P.hopT > 0) {
+    const t = 1 - P.hopT / HOP_T;
+    dy = -Math.round(Math.sin(t * Math.PI) * 5) * k;
+    if (P.hopT < 0.05) s = F.breathe; // 내려앉는 순간 몸이 눌림
+  }
   if (P.tier >= 6) drawTier6Ring(P.x, P.y); // v19.0 6차 발밑 고리
-  if (!(P.iframe > 0 && Math.floor(G.time * 20) % 2)) drawSpr(ps, P.x, P.y + pb, P.face < 0, P.iframe > 0.3, entK());
-} // v17.2 걸을 때 돌려 그리기(도트가 깨짐)는 뺌
+  if (P.fast && mo && P.trail && !LOW)
+    P.trail.forEach(([tx, ty], i) => drawSpr(F.walk[(wf + 3 - i) % 4], tx, ty, P.face < 0, false, k, 0.28 - i * 0.08));
+  if (!(P.iframe > 0 && Math.floor(G.time * 20) % 2)) drawSpr(s, P.x + dx, P.y + dy, P.face < 0, P.iframe > 0.3, k);
+}
 function drawHpBar() {
   const P = G.P;
   const w = 14,

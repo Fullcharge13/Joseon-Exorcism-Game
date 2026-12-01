@@ -21,10 +21,10 @@ setEnt(1);tf=null;render();ok(tf&&tf[0]===1,'기본이면 1배 변환');b.setTra
 const rec=[];const di0=b.drawImage;b.drawImage=function(...a){rec.push(a);};
 let __sd=1;const __mr=Math.random;Math.random=()=>{__sd=(__sd*1103515245+12345)%2147483648;return __sd/2147483648;};
 function frameAt(k,setup){__sd=7;setEnt(k);newGame('seonbi','gilil',0,'normal');G.queue.length=0;show(null);god();G.enemies.length=0;G.items.length=0;G.projs&&(G.projs.length=0);setup();rec.length=0;render();return rec.slice();}
-const ps=()=>charSpr(playerLook());
+const ps=()=>heroFrames(playerLook()).stand; // v22.4 퇴마사는 움직임 그림(heroFrames, 양옆 한 칸 여유)으로 그림
 // v18.6: 그림 다듬기를 켜면 그림 둘레에 테두리 1칸(pad)이 붙어 그리는 폭이 (w+2pad)×배율. 몸 크기 w는 그대로
 const wOf=(calls,imgs)=>{const c=calls.find(a=>imgs.includes(a[0])&&a.length>=5);return c?c[3]:null;};
-const heroImgs=()=>{const s=ps();return [s.n,s.f,s.h,s.hf];};
+const heroImgs=()=>{const F=heroFrames(playerLook());return [F.stand,...F.walk,F.breathe,F.leanF,F.leanB].flatMap(s=>[s.n,s.f,s.h,s.hf]);};
 // 플레이어
 for(const k of [1,2]){const c=frameAt(k,()=>{});const w=wOf(c,heroImgs());ok(Math.abs(w-(ps().w+2*(ps().pad||0))*k)<1e-6,`플레이어 그림 폭 ×${k} (지금 ${w} / 기본 ${ps().w})`);}
 // 일반 요괴·보스·이무기

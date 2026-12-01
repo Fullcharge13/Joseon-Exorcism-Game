@@ -404,7 +404,7 @@ img.inl{width:20px;height:20px;vertical-align:-5px;image-rendering:pixelated;mar
       <button class="btn ghost" id="labBtn" hidden>조합 시험장</button>
     </div>
     <p class="coinline" id="titleCoins"></p>
-    <p class="ver" id="verTag">v22.3</p>
+    <p class="ver" id="verTag">v22.4</p>
     <p class="hint">이동 <kbd>WASD</kbd> <kbd>방향키</kbd> · 모바일은 화면을 끌어서 이동 · 공격은 자동 · 일시정지 <kbd>ESC</kbd> · 상태창 <kbd>C</kbd><br>레벨 10·20·30·40·50에 전직합니다. 성황당에 머물러 기도하면 신령이 축복을 내립니다.<br>막 사이 주막에서 엽전을 쓰고, 보스의 붉은 예고 장판을 피하세요. 위급할 때는 도사 전우치가 돕습니다.<br>처음에는 선비만 출정할 수 있습니다. 퇴마록 과업을 이루면 다른 퇴마사가 열립니다.</p>
   </section>
 
@@ -1181,10 +1181,8 @@ const ITEMS = {
   mulmi: [...col(11, 0, 11, 'n'), [11, 12, 'x']]
 };
 const charCache = {};
-function charSpr(L) {
-  const key = JSON.stringify(L);
-  if (charCache[key]) return charCache[key];
-  const pal = {
+function charPal(L) {
+  return {
     ...PAL,
     H: L.H || '#1a1418',
     h: L.h || '#e0b048',
@@ -1195,7 +1193,60 @@ function charSpr(L) {
     P: '#7a4a2a', // v21.2.2 백정 가죽 앞치마
     Q: '#5a3420'
   };
-  return (charCache[key] = variants(mk(charGrid(L), pal)));
+}
+function charSpr(L) {
+  const key = JSON.stringify(L);
+  if (charCache[key]) return charCache[key];
+  return (charCache[key] = variants(mk(charGrid(L), charPal(L))));
+}
+/* v22.4 퇴마사 움직임 그림 — 그림을 돌리지 않고(도트가 깨짐, v17.2) 격자를 한 칸씩 옮겨 만든다.
+   stand 서 있기(원래 그림, 양옆 한 칸 여유) · walk 4장(내딛음·왼발 듦·내딛음·오른발 듦, 든 발 반대쪽 손이 한 칸 앞으로)
+   breathe 숨쉬기(머리·어깨가 한 칸 내려옴) · leanF 앞으로 기욺(방향 바꿀 때) · leanB 뒤로 젖혀짐(맞을 때). 오른쪽을 보는 그림 기준 */
+function heroGrids(L) {
+  const g = charGrid(L).map(r => '.' + r + '.'),
+    H = g.length,
+    W = g[0].length,
+    set = (f, y, x, c) => (f[y] = f[y].slice(0, x) + c + f[y].slice(x + 1)),
+    body = H - 7, // 몸 첫 줄
+    hy = H - 5, // 손 줄
+    feet = [...g[H - 1]].map((c, i) => (c === 'k' ? i : -1)).filter(i => i >= 0),
+    left = feet.filter(i => i < W / 2),
+    right = feet.filter(i => i >= W / 2),
+    hands = [...g[hy]].map((c, i) => (c === 's' ? i : -1)).filter(i => i >= 0);
+  const walk = ph => {
+    const f = [...g];
+    if (ph === 1 || ph === 3) {
+      for (const x of ph === 1 ? left : right) {
+        set(f, H - 2, x, 'k');
+        set(f, H - 1, x, '.');
+      }
+      const hx = ph === 1 ? hands[hands.length - 1] : hands[0]; // 든 발 반대쪽 손
+      if (hx !== undefined && f[hy - 1][hx] === '.') {
+        set(f, hy, hx, f[hy][hx + (hx < W / 2 ? 1 : -1)]);
+        set(f, hy - 1, hx, 's');
+      }
+    }
+    return f;
+  };
+  const shift = (r, d) => (d > 0 ? '.' + r.slice(0, -1) : r.slice(1) + '.'),
+    lean = d => g.map((r, y) => (y <= body + 1 ? shift(r, d) : r));
+  return {
+    stand: g,
+    walk: [0, 1, 2, 3].map(walk),
+    breathe: ['.'.repeat(W), ...g.slice(0, body + 1), ...g.slice(body + 2)],
+    leanF: lean(1),
+    leanB: lean(-1)
+  };
+}
+const heroCache = {},
+  HOP_T = 0.35; // 레벨업 깡충 길이(초)
+function heroFrames(L) {
+  const key = JSON.stringify(L);
+  if (heroCache[key]) return heroCache[key];
+  const G0 = heroGrids(L),
+    pal = charPal(L),
+    m = g => variants(mk(g, pal));
+  return (heroCache[key] = {stand: m(G0.stand), walk: G0.walk.map(m), breathe: m(G0.breathe), leanF: m(G0.leanF), leanB: m(G0.leanB)});
 }
 /* 모습 격자(글자 줄) — 모자·얼굴·몸 + 소매(C) + 앞치마(apron, 백정) + 든 물건. 시험이 화면 없이 봄 */
 const APRON = [[5, 7], [6, 7], [4, 8], [5, 8], [6, 8], [7, 8], [4, 9], [5, 9], [6, 9], [7, 9], [4, 10], [5, 10], [6, 10], [7, 10]];
@@ -8774,7 +8825,7 @@ function saveImportUndo() {
 /* ======================= 멈춤 기록 (v17.3) =======================
    휴대폰에서 「멈췄다」는 신고를 확인하려고, 멈춤 징후와 오류를 이 기기에만 적어 둔다(바깥으로 보내지 않음).
    게임 저장과 다른 칸에 최근 20건. 같은 종류·문구는 한 판에 한 번. 설정 → 오류 기록에서 복사·지우기. */
-const GAME_VER = 'v22.3',
+const GAME_VER = 'v22.4',
   DIAG_KEY = 'joseon-toema-diag',
   DIAG_MAX = 20;
 let DIAG = {log: [], hb: null};
@@ -13109,16 +13160,31 @@ function update(dt) {
     my /= ml;
   }
   P.moving = ml > 0.05;
+  const face0 = P.face;
+  P.turnT = Math.max(0, (P.turnT || 0) - dt); // v22.4 몸짓 시간들
+  P.hitT = Math.max(0, (P.hitT || 0) - dt);
+  P.hopT = Math.max(0, (P.hopT || 0) - dt);
   if (P.moving) {
     P.dirx = mx / (ml || 1);
     P.diry = my / (ml || 1);
     if (Math.abs(mx) > 0.1) P.face = mx > 0 ? 1 : -1;
   }
+  if (P.face !== face0 && face0 !== undefined && meta.set.shake) P.turnT = 0.15; // 방향 바꾸면 잠깐 앞으로 기욺
   P.slowT -= dt;
   P.clingT = Math.max(0, (P.clingT || 0) - dt);
   const sp = 62 * P.spd * playerMoveMul() * (1 + 0.05 * cbTier());
   P.x += mx * sp * dt;
   P.y += my * sp * dt;
+  // v22.4 빠르게 달리면(기본의 1.4배 이상) 잔상 자리 세 개(0.05초마다)
+  P.fast = !!(meta.set.shake && P.moving && sp >= 62 * 1.4);
+  if (P.fast) {
+    P.trailT = (P.trailT || 0) - dt;
+    if (P.trailT <= 0) {
+      P.trailT = 0.05;
+      (P.trail || (P.trail = [])).unshift([P.x, P.y]);
+      if (P.trail.length > 3) P.trail.pop();
+    }
+  } else if (P.trail) P.trail.length = 0;
   if (!G.pull && G.tide) {
     const s = G.tide.src;
     if (s.dead || s.frz > 0) {
@@ -14616,6 +14682,7 @@ function damagePlayer(dmg) {
   }
   addCall(2);
   P.iframe = 0.4 + P.iframeB;
+  P.hitT = 0.18; // v22.4 맞으면 뒤로 젖혀짐
   if (meta.set.shake) G.shake = 2;
   snd(160, 0.08, 'sawtooth', 0.04);
   if (P.hp <= 0) {
@@ -14666,6 +14733,7 @@ function gainXp(v) {
   while (P.xp >= P.next) {
     P.xp -= P.next;
     P.lvl++;
+    P.hopT = HOP_T; // v22.4 레벨업 깡충(창을 닫은 뒤 보임)
     P.next = xpNeed(P.lvl);
     G.rs.maxLevel = Math.max(G.rs.maxLevel, P.lvl);
     petGrow();
@@ -24018,11 +24086,30 @@ function drawHero() {
 }
 function drawHeroBody() {
   const P = G.P,
-    ps = charSpr(playerLook()),
-    pb = P.moving && Math.sin(G.time * 14) > 0 ? -1 : 0;
+    F = heroFrames(playerLook()),
+    k = entK(),
+    mo = meta.set.shake, // 「화면 흔들림」을 끄면 기울기·잔상도 끔
+    wf = Math.floor(G.time * 9) % 4;
+  // v22.4 걷기 4장 · 숨쉬기 · 기울기 · 깡충 · 잔상 (v17.2: 돌려 그리지 않음 — 격자를 옮긴 그림을 고름)
+  let s = F.stand,
+    dx = 0,
+    dy = 0;
+  if (P.hitT > 0 && mo) {
+    s = F.leanB;
+    dx = -(P.face || 1) * k;
+  } else if (P.turnT > 0 && mo) s = F.leanF;
+  else if (P.moving) s = F.walk[wf];
+  else if (G.time % 1.4 > 0.95) s = F.breathe;
+  if (P.hopT > 0) {
+    const t = 1 - P.hopT / HOP_T;
+    dy = -Math.round(Math.sin(t * Math.PI) * 5) * k;
+    if (P.hopT < 0.05) s = F.breathe; // 내려앉는 순간 몸이 눌림
+  }
   if (P.tier >= 6) drawTier6Ring(P.x, P.y); // v19.0 6차 발밑 고리
-  if (!(P.iframe > 0 && Math.floor(G.time * 20) % 2)) drawSpr(ps, P.x, P.y + pb, P.face < 0, P.iframe > 0.3, entK());
-} // v17.2 걸을 때 돌려 그리기(도트가 깨짐)는 뺌
+  if (P.fast && mo && P.trail && !LOW)
+    P.trail.forEach(([tx, ty], i) => drawSpr(F.walk[(wf + 3 - i) % 4], tx, ty, P.face < 0, false, k, 0.28 - i * 0.08));
+  if (!(P.iframe > 0 && Math.floor(G.time * 20) % 2)) drawSpr(s, P.x + dx, P.y + dy, P.face < 0, P.iframe > 0.3, k);
+}
 function drawHpBar() {
   const P = G.P;
   const w = 14,

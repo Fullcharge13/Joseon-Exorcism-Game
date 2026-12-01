@@ -1683,16 +1683,31 @@ function update(dt) {
     my /= ml;
   }
   P.moving = ml > 0.05;
+  const face0 = P.face;
+  P.turnT = Math.max(0, (P.turnT || 0) - dt); // v22.4 몸짓 시간들
+  P.hitT = Math.max(0, (P.hitT || 0) - dt);
+  P.hopT = Math.max(0, (P.hopT || 0) - dt);
   if (P.moving) {
     P.dirx = mx / (ml || 1);
     P.diry = my / (ml || 1);
     if (Math.abs(mx) > 0.1) P.face = mx > 0 ? 1 : -1;
   }
+  if (P.face !== face0 && face0 !== undefined && meta.set.shake) P.turnT = 0.15; // 방향 바꾸면 잠깐 앞으로 기욺
   P.slowT -= dt;
   P.clingT = Math.max(0, (P.clingT || 0) - dt);
   const sp = 62 * P.spd * playerMoveMul() * (1 + 0.05 * cbTier());
   P.x += mx * sp * dt;
   P.y += my * sp * dt;
+  // v22.4 빠르게 달리면(기본의 1.4배 이상) 잔상 자리 세 개(0.05초마다)
+  P.fast = !!(meta.set.shake && P.moving && sp >= 62 * 1.4);
+  if (P.fast) {
+    P.trailT = (P.trailT || 0) - dt;
+    if (P.trailT <= 0) {
+      P.trailT = 0.05;
+      (P.trail || (P.trail = [])).unshift([P.x, P.y]);
+      if (P.trail.length > 3) P.trail.pop();
+    }
+  } else if (P.trail) P.trail.length = 0;
   if (!G.pull && G.tide) {
     const s = G.tide.src;
     if (s.dead || s.frz > 0) {
@@ -3190,6 +3205,7 @@ function damagePlayer(dmg) {
   }
   addCall(2);
   P.iframe = 0.4 + P.iframeB;
+  P.hitT = 0.18; // v22.4 맞으면 뒤로 젖혀짐
   if (meta.set.shake) G.shake = 2;
   snd(160, 0.08, 'sawtooth', 0.04);
   if (P.hp <= 0) {
@@ -3240,6 +3256,7 @@ function gainXp(v) {
   while (P.xp >= P.next) {
     P.xp -= P.next;
     P.lvl++;
+    P.hopT = HOP_T; // v22.4 레벨업 깡충(창을 닫은 뒤 보임)
     P.next = xpNeed(P.lvl);
     G.rs.maxLevel = Math.max(G.rs.maxLevel, P.lvl);
     petGrow();
