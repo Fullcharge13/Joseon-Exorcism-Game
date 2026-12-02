@@ -895,7 +895,9 @@ const IR = {
   gukbap: ['........', '.wwwwww.', 'yywwwwyy', 'oooooooo', '.oooooo.', '..oooo..', '........', '........'],
   makgeolli: ['...nn...', '..oooo..', '.oooooo.', 'owwwwwwo', 'owwwwwwo', 'oooooooo', '.oooooo.', '........'],
   santong: ['..y.y...', '..y.y.y.', '.nnnnnn.', '.nooooon', '.nooooon', '.nooooon', '.nnnnnn.', '........'],
-  bottari: ['...yy...', '..b..b..', '.bbbbbb.', 'bbwbbwbb', 'bbbbbbbb', 'bbbbbbbb', '.bbbbbb.', '........']
+  bottari: ['...yy...', '..b..b..', '.bbbbbb.', 'bbwbbwbb', 'bbbbbbbb', 'bbbbbbbb', '.bbbbbb.', '........'],
+  moru: ['...xxx..', '...xxxn.', '......n.', '.......n', 'xxxxxxx.', '.kxxxxk.', '..xxxx..', '.xxxxxx.'], // v22.6 대장장이(모루와 망치)
+  bopan: ['oooooooo', 'o.y.r.bo', 'oooooooo', 'o.g.p.yo', 'oooooooo', 'o.w.y.ro', 'oooooooo', '.o....o.'] // v22.6 보패상(진열 선반)
 };
 const ICS = {},
   ICON = {};

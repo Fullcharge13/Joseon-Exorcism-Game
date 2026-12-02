@@ -1124,6 +1124,24 @@ const TAVERN = [
     }
   },
   {
+    id: 'smith',
+    n: '대장장이',
+    d: '무기 하나를 내려놓고 셋 가운데 하나로 바꾼다(레벨 −1).',
+    p: 30,
+    swap: 'w', // v22.6 고르는 창을 거친 뒤에 값을 냄
+    why: () => (swapOutW().length ? null : _t('바꿀 수 있는 무기가 없다.')),
+    f: () => {}
+  },
+  {
+    id: 'pmerch',
+    n: '보패상',
+    d: '보패 하나를 내려놓고 셋 가운데 하나로 바꾼다(레벨 −1).',
+    p: 25,
+    swap: 'p',
+    why: () => (swapOutP().length ? null : _t('바꿀 수 있는 보패가 없다.')),
+    f: () => {}
+  },
+  {
     id: 'injang',
     n: '인장 장인',
     d: '무기 하나에 인장을 새긴다.',
@@ -1175,8 +1193,120 @@ const TAV_ICON = {
   mul: 'santong',
   bottari: 'bottari',
   jeonghwa: 'jeonghwasu',
-  injang: 'nakgwan'
+  injang: 'nakgwan',
+  smith: 'moru',
+  pmerch: 'bopan'
 };
+/* ---- v22.6 대장장이·보패상: 내려놓을 것 → 들어올 셋 → 값 ---- */
+// 바꿀 수 있는 무기: 일반 무기(type w)만, 직업 시작 무기와 그것을 품은 합공 무기는 빼고
+function swapOutW() {
+  const st = CHARS[G.cid].start;
+  return G.weapons.filter(w => WD[w.id].type === 'w' && w.id !== st && !(w.kids && w.kids.some(k => k.id === st)));
+}
+function swapInW(drop) {
+  const B = G.banned,
+    gone = new Set([drop.id, ...(drop.kids || []).map(k => k.id)]),
+    c = [];
+  for (const id in WD) {
+    const d = WD[id];
+    if (d.type !== 'w' || d.fuse || !jobOk(d) || !wUnlocked(id) || B.has(id) || gone.has(id)) continue;
+    if (G.weapons.some(w => w.id === id || (w.kids && w.kids.some(k => k.id === id)))) continue;
+    c.push(id);
+  }
+  const out = [];
+  while (out.length < 3 && c.length) out.push(c.splice((rand() * c.length) | 0, 1)[0]);
+  return out;
+}
+const swapLvW = w => Math.max(1, (w.evo ? 5 : w.lv) - 1);
+/* 바꾸면 사라지는 것(진화·합공·인장·담금질·한계 돌파) */
+function swapLoss(w) {
+  const l = [];
+  if (w.evo) l.push(w.kids ? _t('합공') : _t('★진화'));
+  if ((w.seals || []).length) l.push(_t('인장 {n}', {n: w.seals.length}));
+  if (w.tm) l.push(_t('담금질'));
+  if (w.lb) l.push(_t('한계 돌파 +{n}', {n: w.lb}));
+  return l.join(', ');
+}
+function doSwapW(drop, id) {
+  const lv = swapLvW(drop),
+    i = G.weapons.indexOf(drop);
+  G.weapons.splice(i, 1, {id, lv: Math.min(lv, WD[id].max), evo: false, t: 0.2, on: false, pos: []});
+  G.rs.swaps = (G.rs.swaps || 0) + 1;
+  recompute();
+}
+function swapOutP() {
+  return Object.keys(G.passives).filter(id => G.passives[id] > 0);
+}
+function swapInP(dropId) {
+  const B = G.banned,
+    c = Object.keys(PD).filter(id => id !== dropId && jobOk(PD[id]) && !B.has(id) && !G.passives[id]),
+    out = [];
+  while (out.length < 3 && c.length) out.push(c.splice((rand() * c.length) | 0, 1)[0]);
+  return out;
+}
+function doSwapP(dropId, id) {
+  const lv = Math.max(1, G.passives[dropId] - 1);
+  delete G.passives[dropId];
+  G.passives[id] = Math.min(lv, PD[id].max);
+  G.rs.swaps = (G.rs.swaps || 0) + 1;
+  recompute();
+}
+/* 주막에서 고르기 두 번 — 마지막에 고르면 값을 내고(tavBuy), 「그만두기」면 엽전 그대로 back() */
+function openSwap(it, back) {
+  const isW = it.swap === 'w',
+    stop = {ic: '<span class="seal" style="background:#4a3a30">止</span>', badge: _t('그만두기'), bc: 'door', name: _t('그만두기'), desc: _t('엽전을 내지 않고 주막으로 돌아간다.'), f: back},
+    price = tavPrice(it);
+  const second = drop => {
+    const ins = isW ? swapInW(drop) : swapInP(drop),
+      lv = isW ? swapLvW(drop) : Math.max(1, G.passives[drop] - 1);
+    openPick(
+      isW ? 'SMITH' : 'BOPAE',
+      isW ? _t('{n} 대신 들 무기', {n: wName(drop)}) : _t('{n} 대신 찰 보패', {n: PD[drop].name}),
+      _t('들어올 것은 Lv {lv}로 받는다. 값 {p}닢.', {lv, p: price}),
+      [
+        ...ins.map(id => {
+          const D = isW ? WD[id] : PD[id],
+            l2 = Math.min(lv, D.max),
+            nm = isW ? wName({id, lv: l2}) : D.name;
+          return {
+            ic: isW ? wIconHTML({id, lv: l2}) : iconHTML(id),
+            badge: _t('Lv {lv}', {lv: l2}),
+            bc: 'new',
+            name: nm,
+            desc: isW ? D.desc[0] : D.desc, // 무기는 무엇을 하는지(첫 줄)
+            f: () => {
+              if (!tavBuy(it)) return back();
+              isW ? doSwapW(drop, id) : doSwapP(drop, id);
+              snd(700, 0.12, 'square');
+              toast(_t('{a} → {b}', {a: isW ? wName(drop) : PD[drop].name, b: nm}));
+              back();
+            }
+          };
+        }),
+        stop
+      ]
+    );
+  };
+  openPick(
+    isW ? 'SMITH' : 'BOPAE',
+    isW ? _t('대장장이 · 내려놓을 무기') : _t('보패상 · 내려놓을 보패'),
+    isW ? _t('내려놓은 무기 자리에 다른 무기를 들인다. 시작 무기와 직업 기술은 바꿀 수 없다.') : _t('내려놓은 보패 자리에 다른 보패를 찬다.'),
+    [
+      ...(isW ? swapOutW() : swapOutP()).map(x => {
+        const loss = isW ? swapLoss(x) : '';
+        return {
+          ic: isW ? wIconHTML(x) : iconHTML(x),
+          badge: isW ? (x.evo ? '★' : 'Lv ' + x.lv) : 'Lv ' + G.passives[x],
+          bc: '',
+          name: isW ? wName(x) : PD[x].name,
+          desc: loss ? _t('바꾸면 사라짐: {l}', {l: loss}) : _t('Lv {lv}로 바뀐다.', {lv: isW ? swapLvW(x) : Math.max(1, G.passives[x] - 1)}),
+          f: () => second(x)
+        };
+      }),
+      stop
+    ]
+  );
+}
 function tavPrice(it) {
   return Math.round(it.p * (1 + G.stage * 0.3) * Math.pow(1.5, G.tavBuy[it.id] || 0));
 }
@@ -1245,6 +1375,13 @@ function renderTavern() {
       }
     );
     d.querySelector('button').onclick = () => {
+      if (it.swap) {
+        if (G.coins < tavPrice(it) || tavWhy(it)) return;
+        return openSwap(it, () => {
+          renderTavern();
+          show('tavern');
+        }); // v22.6 고른 뒤에 값을 냄
+      }
       if (!tavBuy(it)) return;
       snd(1000, 0.1, 'triangle');
       if (G.tavBless) {
