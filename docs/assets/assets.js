@@ -1,7 +1,7 @@
 /* 도감 목록 — tools/assets.py가 만듦(손으로 고치지 마세요) */
 window.ASSETS = {
  "game": "joseon-exorcism",
- "version": "v22.3",
+ "version": "v22.7",
  "kinds": [
   {
    "kind": "char",
@@ -1382,7 +1382,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "dungap",
-   "name": "둔갑쥐",
+   "name": "둔갑한 쥐",
    "used": "제2막",
    "file": "img/enemy/dungap.png",
    "w": 9,
@@ -1410,7 +1410,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "sikingyeon",
-   "name": "식인견",
+   "name": "승냥이",
    "used": "제3막",
    "file": "img/enemy/sikingyeon.png",
    "w": 10,
@@ -1438,7 +1438,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "sammokgu",
-   "name": "삼목구",
+   "name": "세눈박이",
    "used": "제3막",
    "file": "img/enemy/sammokgu.png",
    "w": 10,
@@ -1452,7 +1452,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "ieoin",
-   "name": "이어인",
+   "name": "갯도깨비",
    "used": "제4막",
    "file": "img/enemy/ieoin.png",
    "w": 8,
@@ -1466,7 +1466,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "geumhyeol",
-   "name": "금혈어",
+   "name": "금비늘",
    "used": "제4막",
    "file": "img/enemy/geumhyeol.png",
    "w": 10,
@@ -1550,7 +1550,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "sikinchung",
-   "name": "식인충",
+   "name": "어미 황충",
    "used": "제6막",
    "file": "img/enemy/sikinchung.png",
    "w": 8,
@@ -1564,7 +1564,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "golsaeng",
-   "name": "골생충",
+   "name": "독침벌레",
    "used": "제6막",
    "file": "img/enemy/golsaeng.png",
    "w": 8,
@@ -1592,7 +1592,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "baekduyacha",
-   "name": "백두야차",
+   "name": "설산야차",
    "used": "제7막",
    "file": "img/enemy/baekduyacha.png",
    "w": 10,
@@ -1634,7 +1634,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "haejungjo",
-   "name": "해중조",
+   "name": "검은 물수리",
    "used": "제8막",
    "file": "img/enemy/haejungjo.png",
    "w": 10,
@@ -1648,7 +1648,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "mamyeongjo",
-   "name": "마명조",
+   "name": "밤울음새",
    "used": "제8막",
    "file": "img/enemy/mamyeongjo.png",
    "w": 10,
@@ -1788,7 +1788,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "palcheok",
-   "name": "팔척귀",
+   "name": "키다리귀",
    "used": "제5막",
    "file": "img/enemy/palcheok.png",
    "w": 6,
@@ -1802,7 +1802,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "sadu",
-   "name": "사두충",
+   "name": "네머리 지네",
    "used": "제6막",
    "file": "img/enemy/sadu.png",
    "w": 8,
@@ -1914,7 +1914,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "geodaeha",
-   "name": "거대하",
+   "name": "새우 대왕",
    "used": "제4막",
    "file": "img/enemy/geodaeha.png",
    "w": 10,
@@ -1956,7 +1956,7 @@ window.ASSETS = {
   {
    "kind": "enemy",
    "id": "baekdusan",
-   "name": "백두산괴",
+   "name": "설산 괴수",
    "used": "제7막",
    "file": "img/enemy/baekdusan.png",
    "w": 12,

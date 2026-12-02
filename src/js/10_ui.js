@@ -333,7 +333,11 @@ function runEarned(cleared) {
   const hy = Math.pow(HYUNG_COIN, (G.hyung || []).length);
   return Math.round(
     (G.coins +
-      (Math.floor(G.kills / 25) + (G.mode === 'tale' ? G.tale.act : G.stage) * 15 + (cleared ? 150 : 0) + G.loop * 150) * hy) *
+      (Math.floor(G.kills / 25) +
+        (G.mode === 'tale' ? G.tale.act : G.stage) * 15 +
+        (cleared ? 150 : 0) +
+        G.loop * 150) *
+        hy) *
       (1 + G.curse * 0.15) *
       DIFFS[G.diff].coin *
       (G.mods.coinShop || 1)
@@ -573,7 +577,12 @@ function decorate(o) {
       ...o,
       ic: wIconHTML(w),
       name: wName(w) + (ev ? _t(' 진화 성장') : _t(' 숙련')),
-      desc: _t('피해 +{p}% · 최대 체력 +{h} · 초당 회복 +{r}{cd}.', {p: Math.round((ev ? EV2_STEP : MAS_STEP) * 100), h: TRAIN_HP, r: TRAIN_REGEN, cd}),
+      desc: _t('피해 +{p}% · 최대 체력 +{h} · 초당 회복 +{r}{cd}.', {
+        p: Math.round((ev ? EV2_STEP : MAS_STEP) * 100),
+        h: TRAIN_HP,
+        r: TRAIN_REGEN,
+        cd
+      }),
       badge: ev ? _t('진화 Lv {a} → {b}/{m}', {a, b, m: mx}) : _t('숙련 {a} → {b}/{m}', {a, b, m: mx}),
       bc: ev ? 'lb' : 'cls' // 진화 성장은 한계 돌파와 같은 금빛 꼬리표
     };
@@ -644,8 +653,7 @@ function applyOpt(o) {
       w.mas = (w.mas || 0) + 1;
       trainUp();
     }
-  }
-  else if (o.k === 'lb') {
+  } else if (o.k === 'lb') {
     const w = G.weapons.find(w => w.id === o.id);
     w.lb = (w.lb || 0) + 1;
   } else {
@@ -768,7 +776,8 @@ function pickOpt(i) {
     const fresh = (isAp ? apOpts(G.banned).map(decorate) : genOptions().filter(x => !/^ap/.test(x.k))).filter(
       x => !curOpts.some(c => c.id === x.id && c.k === x.k)
     );
-    curOpts[i] = fresh[0] || decorate(isAp && !curOpts.some(c => c.k === 'aptr') ? {k: 'aptr', id: 'aptr'} : {k: 'cash'});
+    curOpts[i] =
+      fresh[0] || decorate(isAp && !curOpts.some(c => c.k === 'aptr') ? {k: 'aptr', id: 'aptr'} : {k: 'cash'});
     banMode = false;
     renderLevel();
     return;
@@ -1254,7 +1263,14 @@ function doSwapP(dropId, id) {
 /* 주막에서 고르기 두 번 — 마지막에 고르면 값을 내고(tavBuy), 「그만두기」면 엽전 그대로 back() */
 function openSwap(it, back) {
   const isW = it.swap === 'w',
-    stop = {ic: '<span class="seal" style="background:#4a3a30">止</span>', badge: _t('그만두기'), bc: 'door', name: _t('그만두기'), desc: _t('엽전을 내지 않고 주막으로 돌아간다.'), f: back},
+    stop = {
+      ic: '<span class="seal" style="background:#4a3a30">止</span>',
+      badge: _t('그만두기'),
+      bc: 'door',
+      name: _t('그만두기'),
+      desc: _t('엽전을 내지 않고 주막으로 돌아간다.'),
+      f: back
+    },
     price = tavPrice(it);
   const second = drop => {
     const ins = isW ? swapInW(drop) : swapInP(drop),
@@ -1290,7 +1306,9 @@ function openSwap(it, back) {
   openPick(
     isW ? 'SMITH' : 'BOPAE',
     isW ? _t('대장장이 · 내려놓을 무기') : _t('보패상 · 내려놓을 보패'),
-    isW ? _t('내려놓은 무기 자리에 다른 무기를 들인다. 시작 무기와 직업 기술은 바꿀 수 없다.') : _t('내려놓은 보패 자리에 다른 보패를 찬다.'),
+    isW
+      ? _t('내려놓은 무기 자리에 다른 무기를 들인다. 시작 무기와 직업 기술은 바꿀 수 없다.')
+      : _t('내려놓은 보패 자리에 다른 보패를 찬다.'),
     [
       ...(isW ? swapOutW() : swapOutP()).map(x => {
         const loss = isW ? swapLoss(x) : '';
@@ -1299,7 +1317,9 @@ function openSwap(it, back) {
           badge: isW ? (x.evo ? '★' : 'Lv ' + x.lv) : 'Lv ' + G.passives[x],
           bc: '',
           name: isW ? wName(x) : PD[x].name,
-          desc: loss ? _t('바꾸면 사라짐: {l}', {l: loss}) : _t('Lv {lv}로 바뀐다.', {lv: isW ? swapLvW(x) : Math.max(1, G.passives[x] - 1)}),
+          desc: loss
+            ? _t('바꾸면 사라짐: {l}', {l: loss})
+            : _t('Lv {lv}로 바뀐다.', {lv: isW ? swapLvW(x) : Math.max(1, G.passives[x] - 1)}),
           f: () => second(x)
         };
       }),
@@ -1722,7 +1742,10 @@ function diffChips(box, desc, after) {
   desc.textContent = DIFFS[prep.diff].d;
 }
 const MODES = {
-  normal: {n: '출정', d: '열 개의 막을 차례로 버티며 평정한다. 제10막 뒤에는 판의금부사의 전갈을 받아 압록강까지 다섯 막을 더 가거나, 끝없는 밤으로 이어 갈 수 있다.'},
+  normal: {
+    n: '출정',
+    d: '열 개의 막을 차례로 버티며 평정한다. 제10막 뒤에는 판의금부사의 전갈을 받아 압록강까지 다섯 막을 더 가거나, 끝없는 밤으로 이어 갈 수 있다.'
+  },
   tale: {
     n: '설화 출정',
     d: '옛이야기 한 편을 세 막으로 따라간다. 퇴마사와 시작 힘이 정해져 있고, 막마다 이야기의 규칙이 붙는다. 끝내면 옷 빛깔과 결말 글을 얻고, 다시 하면 가장 빠른 완주에 도전한다.'
@@ -2053,7 +2076,7 @@ function renderCodex() {
     $('#codexSum').textContent = _t('만난 요괴 {seen} / {length}', {seen: seen, length: DOGAM_IDS.length});
     const cat = {n: _t('일반'), e: _t('엘리트'), m: _t('중간 보스'), b: _t('막 보스')};
     body.innerHTML = _t(
-      '<div class="dogam">{p}</div><p class="credit">요괴 이름은 고성배 『한국 요괴 도감』(위즈덤하우스, 2019) 수록 요괴를 따랐고, 막별 새 엘리트(v19.4~)는 한국민족문화대백과사전을 따랐습니다. 게임 속 행동은 놀이에 맞게 지어냈습니다.</p>',
+      '<div class="dogam">{p}</div><p class="credit">요괴 이름과 유래는 한국민족문화대백과사전·한국민속대백과사전 등 공개 자료를 따랐고(요괴마다 출처 표기), 일부는 게임에서 지었습니다. 2부 요괴는 『산해경』을 따랐습니다. 게임 속 행동은 놀이에 맞게 지어냈습니다. 참고 문헌: 고성배, 『한국 요괴 도감』(위즈덤하우스, 2019).</p>',
       {
         p: STAGES.map(
           (s, i) =>
@@ -2061,7 +2084,7 @@ function renderCodex() {
               .map(id => {
                 const e = EN[id],
                   m = meta.seen[id];
-                return `<div class="${m ? '' : 'unk'}"><img src="${big(ESPR[id].n, 3)}" alt=""><p style="margin:0;min-width:0"><b>${m ? e.n : '???'}</b><span>${cat[e.c]}${m ? _t(' · 퇴치 {k}', {k: m.k}) : ''}</span><span>${m ? e.d : _t('아직 만나지 못했다.')}</span>${m && ELITE_RAGE[id] ? `<span class="rage">${_t('성나면: {d}', {d: ELITE_RAGE[id].d})}</span>` : ''}</p></div>`;
+                return `<div class="${m ? '' : 'unk'}"><img src="${big(ESPR[id].n, 3)}" alt=""><p style="margin:0;min-width:0"><b>${m ? e.n : '???'}</b><span>${cat[e.c]}${m ? _t(' · 퇴치 {k}', {k: m.k}) : ''}</span><span>${m ? e.d : _t('아직 만나지 못했다.')}</span>${m && e.src ? `<span class="src">${_t('출처: {s}', {s: e.src})}</span>` : ''}${m && ELITE_RAGE[id] ? `<span class="rage">${_t('성나면: {d}', {d: ELITE_RAGE[id].d})}</span>` : ''}</p></div>`;
               })
               .join('')}</div>`
         ).join('')
@@ -2524,7 +2547,12 @@ function renderHelp() {
             )
           ) +
           r(I.santong, _t('레벨업 화면: 숫자 키로 고르기, <b>R</b> 산통 흔들기, <b>X</b> 물리기, <b>B</b> 봉인.')) +
-          r(null, _t('<b>저장과 홈 화면 앱</b>: 진행은 이 브라우저에만 남는다. 휴대폰을 바꿀 때는 설정 → 「저장 내보내기」로 파일을 받아 새 기기에서 「저장 가져오기」. 설정의 「홈 화면에 추가」에서 기기에 맞는 방법을 볼 수 있다(아이폰은 사파리에서). 홈 화면 앱은 인터넷 없이도 열린다.'))
+          r(
+            null,
+            _t(
+              '<b>저장과 홈 화면 앱</b>: 진행은 이 브라우저에만 남는다. 휴대폰을 바꿀 때는 설정 → 「저장 내보내기」로 파일을 받아 새 기기에서 「저장 가져오기」. 설정의 「홈 화면에 추가」에서 기기에 맞는 방법을 볼 수 있다(아이폰은 사파리에서). 홈 화면 앱은 인터넷 없이도 열린다.'
+            )
+          )
       );
     h += hcard(
       _t('한 판의 흐름'),
@@ -3093,7 +3121,9 @@ function renderHelp() {
     h += hcard(
       _t('읽는 법'),
       ul([
-        _t('요괴 이름은 고성배 『한국 요괴 도감』(위즈덤하우스, 2019)을 따랐다. 게임 속 행동은 놀이에 맞게 지어냈다.'),
+        _t(
+          '요괴 이름과 유래는 공개 자료를 따랐고 일부는 게임에서 지었다(요괴 도감에 출처 표기). 게임 속 행동은 놀이에 맞게 지어냈다.'
+        ),
         _t('중간 보스와 막 보스는 아래 기술을 섞어 쓴다. 어려움에서는 다른 보스의 기술 두 가지가 무작위로 더해진다.'),
         _t('막 보스는 체력 60%와 25%에서 필살기를 쓴다(그슨대는 70%·40%·15%).'),
         _t(
@@ -3360,9 +3390,12 @@ function saveLoadFlow(code) {
   if (!s) return 'bad';
   if (
     !confirm(
-      _t('이 코드의 진행(엽전 {coins}닢)으로 바꾸고 다시 시작합니다. 지금 진행은 설정의 「불러오기 전으로」로 되돌릴 수 있습니다. 바꿀까요?', {
-        coins: Math.floor(+s.coins || 0)
-      })
+      _t(
+        '이 코드의 진행(엽전 {coins}닢)으로 바꾸고 다시 시작합니다. 지금 진행은 설정의 「불러오기 전으로」로 되돌릴 수 있습니다. 바꿀까요?',
+        {
+          coins: Math.floor(+s.coins || 0)
+        }
+      )
     )
   )
     return 'cancel';
@@ -3418,10 +3451,13 @@ $('#saveFilePick').onchange = e => {
 let swReady = false,
   installEv = null;
 if ('serviceWorker' in navigator && navigator.serviceWorker.ready)
-  navigator.serviceWorker.ready.then(() => {
-    swReady = true;
-    homeUI();
-  }, () => {});
+  navigator.serviceWorker.ready.then(
+    () => {
+      swReady = true;
+      homeUI();
+    },
+    () => {}
+  );
 addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   installEv = e;
@@ -3456,7 +3492,9 @@ function homeUIDraw() {
     T = {
       app: _t('홈 화면 앱으로 실행 중입니다. 진행은 이 앱 안에 저장됩니다.'),
       'ios-safari': _t('아이폰·아이패드 사파리에서는 홈 화면에 추가해 두면 앱처럼 열리고 기록도 더 안전합니다.'),
-      'ios-other': _t('아이폰·아이패드에서는 사파리에서만 홈 화면에 추가할 수 있습니다. 이 주소를 사파리로 열어 주세요.'),
+      'ios-other': _t(
+        '아이폰·아이패드에서는 사파리에서만 홈 화면에 추가할 수 있습니다. 이 주소를 사파리로 열어 주세요.'
+      ),
       prompt: _t('홈 화면(또는 바탕 화면)에 추가하면 앱처럼 한 화면으로 열리고, 인터넷 없이도 할 수 있습니다.'),
       manual: _t('브라우저 메뉴(⋮)에서 「홈 화면에 추가」 또는 「앱 설치」를 고르면 앱처럼 열립니다.')
     };
